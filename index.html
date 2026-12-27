@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1f2a44">
+<title>אנטיגונה – חוויית לימוד | פרקים 1–5</title>
+<style>
+:root{
+  --bg:#f6efe3; --card:#fffaf1; --ink:#1f2a44; --muted:#5d6479; --line:#e3d6bd;
+  --terra:#b5532f; --terra-d:#8f3e20; --navy:#1f2a44; --gold:#c79a3b;
+  --ok:#2f7d4f; --okbg:#e3f3ea; --bad:#b3261e; --badbg:#fbe4e1;
+  --r:16px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{
+  background:var(--bg); color:var(--ink);
+  font-family:-apple-system,"Segoe UI","Heebo","Arial Hebrew",Arial,sans-serif;
+  font-size:17px; line-height:1.65;
+  padding-bottom:calc(72px + env(safe-area-inset-bottom));
+}
+h1,h2,h3{font-family:Georgia,"Times New Roman","David",serif;line-height:1.3;margin:0 0 .5em}
+h1{font-size:1.7rem} h2{font-size:1.35rem} h3{font-size:1.1rem}
+p{margin:0 0 .8em}
+button{font:inherit;color:inherit;cursor:pointer}
+header.top{
+  background:var(--navy); color:#fff; padding:14px 16px;
+  padding-top:calc(14px + env(safe-area-inset-top));
+  position:sticky; top:0; z-index:5; display:flex; align-items:center; gap:10px;
+}
+header.top .t{font-family:Georgia,serif;font-size:1.1rem;flex:1}
+header.top button{background:none;border:0;color:#fff;font-size:1.4rem;min-width:44px;min-height:44px}
+main{max-width:640px;margin:0 auto;padding:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-bottom:14px}
+.hero{background:linear-gradient(160deg,var(--navy),#3a2c4d 70%,var(--terra-d));color:#fff;border:0}
+.hero p{opacity:.92}
+.bar{height:10px;background:rgba(255,255,255,.25);border-radius:9px;overflow:hidden}
+.bar>i{display:block;height:100%;background:var(--gold);border-radius:9px;transition:width .4s}
+.chap{display:flex;gap:12px;align-items:center;width:100%;text-align:right;
+  background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px;margin-bottom:10px;min-height:64px}
+.chap .n{flex:none;width:42px;height:42px;border-radius:50%;background:var(--navy);color:#fff;
+  display:grid;place-items:center;font-family:Georgia,serif;font-weight:700}
+.chap.done .n{background:var(--ok)}
+.chap b{display:block}.chap small{color:var(--muted)}
+.btn{display:block;width:100%;min-height:50px;border:0;border-radius:14px;background:var(--terra);
+  color:#fff;font-weight:700;padding:12px 16px;margin-top:10px}
+.btn:active{background:var(--terra-d)}
+.btn.alt{background:transparent;color:var(--navy);border:2px solid var(--navy)}
+.btn[disabled]{opacity:.45}
+nav.tabs{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);
+  display:flex;padding-bottom:env(safe-area-inset-bottom);z-index:6}
+nav.tabs button{flex:1;border:0;background:none;padding:8px 2px;min-height:60px;font-size:.72rem;color:var(--muted)}
+nav.tabs button span{display:block;font-size:1.3rem;line-height:1.2}
+nav.tabs button.on{color:var(--terra);font-weight:700}
+.seg{display:flex;background:#eadfca;border-radius:12px;padding:4px;margin-bottom:14px}
+.seg button{flex:1;border:0;background:none;border-radius:9px;min-height:44px;font-weight:600}
+.seg button.on{background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.15)}
+.step{animation:in .35s ease both}
+@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.step h3{color:var(--terra-d)}
+details{background:#f1e7d2;border-radius:12px;padding:10px 12px;margin-top:8px}
+summary{font-weight:700;cursor:pointer;min-height:32px}
+.opt{display:block;width:100%;text-align:right;background:#fff;border:2px solid var(--line);
+  border-radius:14px;padding:13px 14px;margin-top:9px;min-height:50px}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}
+.opt.bad{border-color:var(--bad);background:var(--badbg)}
+.why{background:#f1e7d2;border-radius:12px;padding:10px 12px;margin-top:10px}
+.pill{display:inline-block;background:#eadfca;border-radius:99px;padding:2px 11px;font-size:.8rem;margin:2px 0 2px 4px}
+.q{font-family:Georgia,serif;font-size:1.2rem;border-right:4px solid var(--gold);padding:4px 12px;margin:0 0 12px;background:#fff7e3;border-radius:8px}
+.flip{perspective:900px;margin-bottom:12px}
+.flip .in{position:relative;min-height:230px;transition:transform .5s;transform-style:preserve-3d}
+.flip.on .in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:var(--r);
+  padding:16px;overflow:auto;border:1px solid var(--line)}
+.face.f{background:var(--navy);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.face.b{background:var(--card);transform:rotateY(180deg);font-size:.95rem;line-height:1.5}
+.face.b ul{margin:4px 0;padding-right:18px}
+.av{width:68px;height:68px;border-radius:50%;background:var(--gold);color:var(--navy);display:grid;place-items:center;
+  font-size:1.8rem;font-family:Georgia,serif;font-weight:700;margin-bottom:8px}
+.score{font-size:2.4rem;font-family:Georgia,serif;text-align:center;color:var(--terra-d)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.small{font-size:.85rem;color:var(--muted)}
+textarea{width:100%;min-height:110px;border:2px solid var(--line);border-radius:12px;padding:10px;font:inherit;background:#fff}
+.note{font-size:.82rem;color:var(--muted);background:#fff;border:1px dashed var(--line);border-radius:12px;padding:10px;margin-top:14px}
+.pb{height:8px;background:#eadfca;border-radius:9px;overflow:hidden;margin-bottom:12px}
+.pb>i{display:block;height:100%;background:var(--terra);transition:width .3s}
+</style>
+</head>
+<body>
+<header class="top"><button id="back" aria-label="חזרה" hidden>›</button><div class="t" id="title">אנטיגונה</div></header>
+<main id="app"></main>
+<nav class="tabs" id="tabs"></nav>
+
+<script>
+/* ===================== DATA ===================== */
+const CH = [
+{
+ id:1, name:"פרולוג", sub:"אנטיגונה ואיסמנה – ההחלטה",
+ steps:[
+  {t:"הרקע: בית אדיפוס הנגוע בקללה", p:"אדיפוס, מלך תבאי, גילה שהרג את אביו ונשא את אמו, והודח. בניו, אטאוקלס ופוליניקס, היו אמורים לחלוק בשלטון אך נלחמו עליו. פוליניקס הביא צבא מארגוס נגד תבאי, והשניים הרגו זה את זה בקרב. קריאון, אחי המלכה המתה יוקסטה ודודם של ילדי אדיפוס, עולה לשלטון.",
+   think:{q:"למה חשוב לדעת את הרקע הזה כדי להבין את המחזה?", a:"כי הקונפליקט נולד מכאן: אחד האחים הוא 'גיבור העיר' והשני 'בוגד'. קריאון מעניש את הבוגד, ואנטיגונה רואה בו קודם כול אח. בנוסף, יש כאן רמז לקללה המשפחתית שרודפת את הדמויות."}},
+  {t:"הצו של קריאון", p:"קריאון קבע: אטאוקלס ייקבר בכבוד מלא, ואילו גופת פוליניקס תישאר מחוץ לקבר, מושלכת לעופות ולכלבים, ולא יבכו אותה. כל מי שיפר את הצו יעונה במוות בסקילה. ההשפלה כאן היא כפולה: דתית (בלי קבורה הנפש לא נחה) ואנושית."},
+  {t:"הפתיחה בלילה: שתי אחיות", p:"המחזה נפתח בשיחה סודית בין אנטיגונה לאחותה איסמנה מחוץ לארמון. אנטיגונה מספרת על הצו ומבקשת מאיסמנה להצטרף אליה ולקבור את פוליניקס. כבר בשורות הראשונות רואים את ההבדל בין השתיים."},
+  {t:"איסמנה מסרבת", p:"איסמנה מזכירה את גורל המשפחה (אבא, אמא ושני האחים מתו בצורה נוראה) ואומרת: 'נולדנו נשים, לא כדי להילחם בגברים', ושהחלשים צריכים להישמע לחזקים. היא אוהבת את אחיה, אך מפחדת."},
+  {t:"אנטיגונה נחושה", p:"אנטיגונה דוחה אותה בחדות: היא אפילו לא תקבל עזרה עכשיו. היא תקבור לבדה, ואם תמות – 'אשכב לצדו, אהובה לצד אהוב'. היא אומרת שהזמן שבו עליה לרצות את המתים ארוך מהזמן שבו עליה לרצות את החיים. כבר בפתיחה היא מציבה את הערך העליון שלה: חובה כלפי המשפחה והאלים.",
+   think:{q:"האם אנטיגונה צודקת, או שהיא עקשנית מדי כבר כאן?", a:"שני הכיוונים לגיטימיים בבחינה. בעד: אומץ מוסרי ונאמנות. נגד: היא לא מנסה לשכנע, ודוחה את איסמנה בקרירות. הציפייה היא שתנמקו משני הצדדים ותנקטו עמדה."}}
+ ],
+ key:["אקספוזיציה: מי נגד מי ולמה.","ניגוד אופי: אנטיגונה האמיצה והנחושה מול איסמנה הזהירה והפוחדת.","האישה כחלשה – רעיון שאנטיגונה תשבור.","החוק של קריאון מול הצורך הדתי והמשפחתי בקבורה."],
+ quiz:[
+  {q:"מה אסר קריאון בצו שלו?",o:["לצאת מהעיר בלילה","לקבור את פוליניקס","לשוחח עם אסירים","להיכנס לארמון"],a:1,w:"פוליניקס נחשב בוגד, ולכן גופתו נשארת ללא קבורה, והעונש על הפרת הצו הוא מוות."},
+  {q:"מדוע איסמנה מסרבת לעזור לאנטיגונה?",o:["היא שונאת את פוליניקס","היא לא יודעת על הצו","היא פוחדת ורואה עצמה חלשה מול השלטון","קריאון שילם לה"],a:2,w:"איסמנה אומרת שהן נשים ושעליהן לציית לחזקים מהן. אין כאן שנאה אלא פחד ומציאות חברתית."},
+  {q:"איזה נימוק נותנת אנטיגונה לכך שתקבור את אחיה?",o:["כי העם דורש זאת","כי היא רוצה להפיל את קריאון","הזמן שבו עליה לרצות את המתים ארוך מזה של החיים","כי איסמנה ביקשה"],a:2,w:"הערך שלה הוא נאמנות לחוקי האלים ולמשפחה, שמחייבים מעבר לחיים האנושיים הקצרים."},
+  {q:"מה עלה בגורלם של אטאוקלס ופוליניקס?",o:["שניהם גלו","הם הרגו זה את זה בקרב על תבאי","פוליניקס ניצח ועלה לשלטון","אטאוקלס נהרג בידי קריאון"],a:1,w:"האחים נהרגו זה בידי זה. קריאון מכבד רק את זה שהגן על העיר."}
+ ],
+ open:{q:"במה שונות אנטיגונה ואיסמנה בתגובתן לצו? הביאו שתי הוכחות מהפרולוג.",a:"אנטיגונה: פועלת מתוך ערך (חובה כלפי המתים), מוכנה למות ('אשכב לצדו'), דוחה פחד. איסמנה: פועלת מתוך זהירות ('נולדנו נשים'), מזכירה את גורל המשפחה ומעדיפה לציית. ההבדל מדגיש את אומץ אנטיגונה ויוצר ניגוד דרמטי."}
+},
+{
+ id:2, name:"פרודוס", sub:"שיר הכניסה של המקהלה",
+ steps:[
+  {t:"מי המקהלה?", p:"זקני תבאי, אנשי העיר הנכבדים. הם מייצגים את הציבור, מעירים ומגיבים לאירועים, ולעיתים מוסרים את דעת 'האדם הממוצע'. הפרודוס הוא שיר הכניסה שלהם לבמה."},
+  {t:"חגיגת ניצחון", p:"המקהלה שרה על קרני השמש שעלו אחרי לילה קשה: צבא ארגוס נמלט. תבאי ניצלה, והעם מחכה לחגוג בריקודים לכבוד דיוניסוס."},
+  {t:"פוליניקס כנשר", p:"פוליניקס מתואר כנשר צורח שתקף את העיר. הוא הוצג כתוקפן זר ומאיים, וזו הסיבה שהעיר מקבלת את עונשו של קריאון בלי ויכוח. זאוס, אומרת המקהלה, שונא 'לשון מתפארת' ויהירות, ולכן הפיל את התוקפים.",
+   think:{q:"איך השיר הזה יוצר אירוניה ביחס לפרולוג?", a:"בפרולוג יש מתח ועלילה סודית של קבורה, והמקהלה חוגגת בשמחה, כאילו אין בעיה. הקהל יודע שהחגיגה שבירה. בנוסף, ההדגשה שזאוס שונא יהירות תחזור כשקריאון יפגין יהירות."}},
+  {t:"הכניסה של קריאון", p:"השיר נגמר כשקריאון נכנס. המקהלה מציינת שהוא מלך חדש ('לפי תפניות האלים') וכי הוא כינס אותם לדיון. כך מועבר הדיון מסיפור משפחתי פרטי לזירה הציבורית."}
+ ],
+ key:["תפקיד המקהלה: ייצוג הציבור, פרשנות, יצירת מסגרת.","מעבר מפרטי (הפרולוג) לציבורי.","אירוניה: חגיגה על רקע הסכסוך.","מוטיב היהירות שזאוס שונא – אזהרה מראש."],
+ quiz:[
+  {q:"מי המקהלה במחזה?",o:["נשים מתבאי","זקני תבאי","חיילי ארגוס","כוהני זאוס"],a:1,w:"המקהלה מורכבת מזקני העיר ומייצגת את דעת הציבור."},
+  {q:"באיזה דימוי מתואר פוליניקס בשיר?",o:["אריה","נחש","נשר צורח","זאב"],a:2,w:"דימוי הנשר מציג אותו כתוקף חיצוני ומסוכן."},
+  {q:"מה אומרת המקהלה על יחסו של זאוס ליהירות?",o:["הוא מתעלם ממנה","הוא שונא את הלשון המתפארת","הוא מתגמל אותה","הוא מגן על המתפארים"],a:1,w:"זהו מוטיב מרכזי, מכיוון שיהירות היא הפגם הטרגי של קריאון."},
+  {q:"מה האווירה בפרודוס לעומת הפרולוג?",o:["חגיגה ושמחה בניגוד למתח","אבל כבד","זהה לחלוטין","פחד מפני קריאון"],a:0,w:"הניגוד יוצר אירוניה טרגית ומדגיש שהקהל כבר יודע שהשמחה תתחלף."}
+ ],
+ open:{q:"מהו תפקיד הפרודוס במבנה המחזה?",a:"הוא מעביר מהסצנה הפרטית של האחיות לזירה הציבורית; מציג את עמדת העיר כלפי פוליניקס; מציג את המקהלה; מוסיף מוטיב (יהירות) שיחזור; ויוצר ניגוד אירוני בין חגיגת העיר לבין העימות הצפוי."}
+},
+{
+ id:3, name:"אפיסודיון ראשון", sub:"קריאון והשומר",
+ steps:[
+  {t:"נאום הפתיחה של קריאון", p:"קריאון מציג את עצמו כמנהיג אחראי. העיר היא ספינה, ורק אם היא שלמה אפשר לשמור על ידידות. הוא מצהיר: מי שמעדיף ידיד על פני מולדתו – אין לו ערך בעיניו, ואויב המדינה לא יהיה לעולם ידיד שלו, גם אחרי מותו. כאן מוצג העיקרון שלו: המדינה והחוק מעל הכול.",
+   think:{q:"מה חזק ומה בעייתי בנאום הזה?", a:"חזק: שיקול של סדר, אחריות והגנה על העיר אחרי מלחמה. בעייתי: הוא מזהה את רצון המדינה עם רצונו, מתעלם מהמשפחה והאלים, ומניח שאין מקום לחריגים."}},
+  {t:"המקהלה נשמעת מאופקת", p:"הם אומרים שבכוחו לחוקק כראות עיניו על חיים ומתים. זו הסכמה שבשתיקה, אבל לא התלהבות. המקהלה לא מוכנה עדיין להתנגד."},
+  {t:"השומר מגיע", p:"שומר מהזקיפים של הגופה נכנס בחשש. הוא נעצר בדרך, חזר, התלבט. הוא מגלם את האדם הפשוט שמפחד מהשלטון. הוא מדווח שמישהו פיזר אבק על הגופה וערך טקס, בלי סימני חפירה ובלי עקבות. פוליניקס נקבר באופן סמלי."},
+  {t:"האלים קברו?", p:"ראש המקהלה מעלה אפשרות שזה מעשה האלים. קריאון מתרתח: האלים לא יכבדו מי שבא לבזוז מקדשים. אלה אזרחים שרוחשים נגדו מאחורי גבו ושילמו שוחד. הוא מכנה כסף 'המוסד הגרוע ביותר' ומאיים על השומרים: אם לא תמצאו את האשם, תיתלו.",
+   think:{q:"מה הדחייה המהירה של הרעיון על האלים מגלה על קריאון?", a:"שהוא לא מוכן לשקול שהאלים חולקים עליו, ושהוא רואה בקשר מזימה נגדו. הרגישות הזו לביקורת הופכת בהמשך לפגם מרכזי באישיותו."}},
+  {t:"השומר יוצא", p:"השומר יוצא בהקלה ואומר שמפתיע שיצא בשלום, ושלא יחזור. הוא מעניק קווי הומור קצרים לאחר המתח."}
+ ],
+ key:["נאום ה'ספינה': תפיסת השלטון של קריאון.","ערך עליון: מולדת מעל קשרים אישיים.","התגובה לדיווח: חשדנות, כעס, איומים.","השומר כאדם פשוט מול שלטון."],
+ quiz:[
+  {q:"למה קריאון משווה את העיר?",o:["לגוף חי","לספינה","לבית","לשדה קרב"],a:1,w:"ספינה שלמה היא תנאי לכל ידידות. כך הוא מצדיק נאמנות מוחלטת למדינה."},
+  {q:"מהו העיקרון בנאום של קריאון?",o:["המשפחה קודמת לכול","הנאמנות למדינה מעל קשרים אישיים","חוקי האלים עליונים","כל אדם זכאי לקבורה"],a:1,w:"קריאון קובע שמי שמעדיף ידיד על פני המדינה אינו ראוי."},
+  {q:"מדוע השומר מהסס להגיע?",o:["הוא פחד לדווח בשורה רעה ויואשם","הוא ישן","הוא נשלח לריגול","הוא לא ידע"],a:0,w:"השומר מייצג את האדם הפשוט שחושש מזעמו של המלך."},
+  {q:"איך מגיב קריאון להצעה שהאלים קברו את הגופה?",o:["שמח","כועס ומאשים שוחד של מתנגדיו","מזמין את הכוהנים","מבטל את הצו"],a:1,w:"הוא לא מוכן שהאלים יתנגדו לו, וחושד באנשים שמורדים בו."}
+ ],
+ open:{q:"מהם העקרונות של קריאון כפי שהם עולים מהאפיסודיון הראשון, ואיך הם באים לידי ביטוי בהתנהגותו?",a:"עקרונות: המדינה מעל הכול, הבחנה חדה בין ידיד לאויב, חוק ועונש. ביטוי: נאום הספינה, איסור הקבורה, איום על השומרים ושלילת האפשרות שהאלים מעורבים. כבר כאן יש סימנים לחשדנות ולעקשנות."}
+},
+{
+ id:4, name:"סטסימון ראשון", sub:"שיר 'רבים הנפלאות'",
+ steps:[
+  {t:"'אין נפלא מן האדם'", p:"המקהלה שרה על האדם: הוא חוצה את הים, חורש את האדמה, מאלף חיות, לומד דיבור ומחשבה ויוצר חוקים ובנה ערים. הוא ממציא תרופות למחלות."},
+  {t:"הגבול", p:"רק מהמוות אין לאדם מפלט. וכל כישוריו יכולים להוביל לטוב או לרע. כאן מתחדדת המחשבה: אדם מוכשר אבל מוגבל."},
+  {t:"התנאי להצלחה", p:"האדם עולה בעיר כשהוא מכבד את חוקי הארץ ואת צדק האלים. מי שמפר אותם – 'אין עיר לו'. הקהל חושב אולי על אנטיגונה, אך גם על קריאון, שמפר את צדק האלים.",
+   think:{q:"על מי מדבר השיר: אנטיגונה או קריאון?", a:"אפשר לקרוא לשני הכיוונים, וזו כוונת המשורר. מי שמפר 'חוקי ארץ' הוא אנטיגונה בעיני קריאון; מי שמפר 'צדק האלים' הוא קריאון בעיני אנטיגונה. המשמעות הכפולה היא אירוניה טרגית."}},
+  {t:"הרגע שאחרי", p:"השיר מסתיים, ומיד נכנס השומר עם אנטיגונה. המקהלה מופתעת ומתקשה להאמין: 'האם זו אנטיגונה?'. כך עובר המחזה מהתיאוריה לעימות."}
+ ],
+ key:["שיר הלל לאדם: היכולות ההומניסטיות.","אך האדם מוגבל: המוות.","האדם נמדד ביחס לחוק ולצדק האלוהי.","רב-משמעות: אנטיגונה או קריאון."],
+ quiz:[
+  {q:"מה לא יכול האדם לעשות לפי השיר?",o:["לשוט בים","להמציא רפואה","להימלט מהמוות","ללמוד לדבר"],a:2,w:"הגבול של האדם הוא המוות, ולכן אין לו שליטה מוחלטת."},
+  {q:"מתי האדם 'עולה בעיר' לפי השיר?",o:["כשהוא עשיר","כשהוא מכבד את חוקי הארץ וצדק האלים","כשהוא יוצא למלחמה","כשהוא שותק"],a:1,w:"ההצלחה מותנית בשילוב בין חוק אנושי לאלוהי."},
+  {q:"למה השיר מתאים כל כך לקונפליקט במחזה?",o:["כי הוא מדבר על אהבה","כי הוא מעלה את שאלת הקשר בין חוקי המדינה לחוקי האלים","כי הוא מספר על ארגוס","כי הוא מתאר את קריאון בלבד"],a:1,w:"השיר מציג את שני סוגי החוק, והקהל מתבקש לשאול מי מפר אותם."},
+  {q:"מה קורה מיד אחרי השיר?",o:["קריאון יוצא","השומר חוזר עם אנטיגונה","איסמנה מתוודה","היימון נכנס"],a:1,w:"המעבר החד מדגיש שהעימות הגדול מתחיל."}
+ ],
+ open:{q:"מהי המשמעות הכפולה של הסטסימון הראשון ביחס לעלילה?",a:"הוא מהלל את האדם ובו בזמן מזהיר מפני הפרת חוקים. קריאון יכול לראות בו אזהרה לאנטיגונה (מפרת חוק אנושי), ואנטיגונה יכולה לראות בו אזהרה לקריאון (מפר צדק אלוהי). הדו-משמעות יוצרת אירוניה טרגית ומכינה את העימות."}
+},
+{
+ id:5, name:"אפיסודיון שני", sub:"אנטיגונה מול קריאון",
+ steps:[
+  {t:"איך נתפסה", p:"השומר מספר: אחרי שחשפו את הגופה, ישבו על גבעה ושמרו. בצהריים קמה סופת אבק, ואז ראו נערה שזועקת כציפור שמצאה קן ריק. היא פיזרה אבק ושפכה נסך. כך נתפסה אנטיגונה, בפעם השנייה."},
+  {t:"אנטיגונה מודה", p:"קריאון שואל אם ידעה על הצו. היא עונה: ידעה, והיא עשתה זאת. זהו לא פחד אלא בחירה, והיא לא מכחישה כלום."},
+  {t:"חוקים לא כתובים", p:"נאום מפתח: לא זאוס ולא הצדק קבעו את הצו, והיא לא חשבה שצו של בן אדם יכול לבטל חוקים לא כתובים של האלים, שאינם של היום או של אתמול אלא נצחיים. המוות, היא אומרת, הוא רווח. ואם הייתה משאירה את אחיה ללא קבורה – היה זה כואב לה.",
+   think:{q:"מהו 'החוק הלא כתוב' ולמה הוא ערך מרכזי במחזה?", a:"חוק מוסרי-דתי שקדם לכל מדינה, בעיקר חובת הקבורה והחובה למשפחה. הוא עומד מול החוק הכתוב של קריאון. זו שאלה שמלווה אותנו עד היום: מתי מותר, או חובה, להפר חוק של המדינה בשם מצפון?"}},
+  {t:"קריאון מתעקש", p:"קריאון רואה בה מורדת. הוא אומר שהרוחות העקשניות נשברות ראשונות, ושאם תצא בלי עונש – היא הגבר ולא הוא. הוא מחליט שהיא ואחותה לא יימלטו מהמוות, גם אם היא קרובת משפחתו (בהמשך הוא מוותר על איסמנה, שלא נגעה בגופה). כשהיא אומרת 'נולדתי לאהוב, לא לשנוא', הוא עונה: 'לכי ואהבי אותם שם למטה'. אף אישה לא תשלוט בו כל עוד הוא חי."},
+  {t:"איסמנה מנסה לשאת באשמה", p:"איסמנה נקראת, ומודה בהשתתפות כדי לחלוק את הגורל. אנטיגונה דוחה אותה: לא עזרת, והצדק לא יסכים. איסמנה מתחננת: 'איך אחיה בלעדייך?'. אנטיגונה מקניטה: 'שאל את קריאון'. איסמנה ממשיכה: 'הרי היא ארוסת בנך!'. קריאון משיב בקרירות: 'יש עוד שדות לחרוש'. ההחלטה: אנטיגונה תמות, והמקהלה מתמלאת צער.",
+   think:{q:"למה אנטיגונה דוחה את איסמנה, ומה זה מגלה עליה?", a:"היא רוצה שהמעשה יהיה שלה בלבד, ומתעקשת על עקביות: איסמנה לא פעלה, ולכן אינה זכאית לכבוד. מצד אחד זה ישר וצדק; מצד אחר זו קשיחות כלפי אחות אוהבת. כך מתגלה גם הצד הקשה שלה."}}
+ ],
+ key:["אנטיגונה מקבלת אחריות מלאה למעשה.","חוק לא כתוב מול חוק כתוב.","קריאון: עקשנות ושלילת סמכותה של אישה.","איסמנה משנה גישה, אנטיגונה מסרבת.","הזכרת היימון כמבשרת התפתחות."],
+ quiz:[
+  {q:"איך נתפסה אנטיגונה?",o:["נתפסה בלילה בידי המקהלה","חזרה אל הגופה אחרי סופת אבק ונתפסה על ידי השומרים","הסגירה את עצמה","איסמנה הלשינה"],a:1,w:"היא חזרה לקבור שוב ונתפסה בשעת הטקס."},
+  {q:"על איזה חוקים מסתמכת אנטיגונה?",o:["חוקי תבאי","חוקים לא כתובים של האלים","הצו של אטאוקלס","המנהג המקומי"],a:1,w:"חוקים אלה נצחיים ועליונים לדעתה על כל צו אנושי."},
+  {q:"מה תגובתו של קריאון?",o:["פוסק מוות ורואה בה מורדת","סולח לה","מעביר אותה לאיסמנה","שואל את המקהלה"],a:0,w:"קריאון מתעקש על עונש מוות, ואינו מקבל את נימוקיה."},
+  {q:"איך מגיבה אנטיגונה כשאיסמנה מבקשת לחלוק אשמה?",o:["מקבלת בשמחה","דוחה אותה כי לא השתתפה במעשה","מבקשת מקריאון לשחרר אותה","משתיקה אותה בכוח"],a:1,w:"אנטיגונה רוצה לשמור על המעשה כשלה, ומאשימה את איסמנה בבחירה לחיות."}
+ ],
+ open:{q:"עימות בין אנטיגונה לקריאון: על מה הם חלוקים, ואיך כל אחד מנמק את עמדתו?",a:"אנטיגונה: חוקי האלים הלא כתובים מחייבים יותר מצו אנושי; קבורה היא חובה משפחתית; המוות אינו מפחיד. קריאון: חוק המדינה עליון; אויב נשאר אויב; אי-ציות מסכן סדר; אישה אינה שולטת בו. נקודות חולשה: אנטיגונה קשוחה כלפי איסמנה; קריאון עקשן, מגיב באיומים ובעלבון אישי."}
+}
+];
+
+const CHARS = [
+ {n:"אנטיגונה", i:"א", r:"בת אדיפוס, נערה צעירה",
+  t:["אמיצה ונחושה","נאמנה למשפחה ולאלים","קשוחה ועקשנית","מוכנה למות"],
+  e:"'אשכב לצדו' (פרולוג); 'לא חשבתי שצווייך חזקים מחוקי האלים' (אפיסודיון 2); דוחה את איסמנה.",
+  a:"מתחילה נחושה ומסתכנת, ובאפיסודיון השני מציבה אל מול קריאון עמדה עקרונית. אין שינוי באופיה, אלא חשיפה שלו."},
+ {n:"איסמנה", i:"ס", r:"אחותה של אנטיגונה",
+  t:["זהירה ופוחדת","אוהבת את משפחתה","מקבלת את מעמד האישה","משנה את גישתה"],
+  e:"'נולדנו נשים' (פרולוג); בהמשך מוכנה לשאת באשמה ('איך אחיה בלעדייך').",
+  a:"בפרולוג מסרבת מפחד, ואחר כך מוכנה להתוודות. זו דמות שמתבררת ככזו שאוהבת באמת, אך מאוחר מדי."},
+ {n:"קריאון", i:"ק", r:"מלך תבאי החדש, דודם של ילדי אדיפוס",
+  t:["מנהיג תקיף","חשדן","רואה במדינה ערך עליון","יהיר ועקשן"],
+  e:"נאום הספינה; איום על השומרים; 'אין אישה שתשלוט בי'.",
+  a:"נראה כמנהיג אחראי, אך האפיסודיונים מראים יהירות, חוסר הקשבה וחשדנות. הפגם הטרגי שלו נבנה כאן."},
+ {n:"השומר", i:"ש", r:"חייל פשוט",
+  t:["מפחד מהשלטון","הומוריסטי","מתאר את המציאות היומיומית"],
+  e:"'לא שמחתי להגיע' ו'נס שעוד נשארתי בחיים'.",
+  a:"מייצג את האזרח הקטן ויוצר הפוגה קומית. דרכו אנו שומעים איך נתפסה אנטיגונה."},
+ {n:"המקהלה", i:"מ", r:"זקני תבאי",
+  t:["קול העיר","מהססת","מסבירה ומפרשת"],
+  e:"הפרודוס והסטסימון הראשון; הערה זהירה על 'מעשה האלים'.",
+  a:"בתחילה תומכת בקריאון, אך כבר בשירים מונחים רמזים להסתייגות."}
+];
+
+const QUOTES = [
+ {q:"נולדנו נשים, לא כדי להילחם בגברים.",who:"איסמנה",c:"פרולוג",x:"נימוק לפחד והכנעה."},
+ {q:"אשכב לצדו, אהובה לצד אהוב.",who:"אנטיגונה",c:"פרולוג",x:"נכונות למות ביחד עם אחיה."},
+ {q:"הזמן שבו עליי לרצות את המתים ארוך מהזמן שבו עליי לרצות את החיים.",who:"אנטיגונה",c:"פרולוג",x:"עדיפות לחוקי האלים והמתים."},
+ {q:"מי שמעדיף ידיד על פני מולדתו – אין לו ערך בעיניי.",who:"קריאון",c:"אפיסודיון 1",x:"המדינה מעל הכול."},
+ {q:"אין אויב שהופך לידיד, גם לא אחרי המוות.",who:"קריאון",c:"אפיסודיון 1",x:"הצדקה לאיסור הקבורה."},
+ {q:"אין רע גדול מכסף.",who:"קריאון",c:"אפיסודיון 1",x:"חשד בשוחד."},
+ {q:"אולי זה מעשה האלים?",who:"המקהלה",c:"אפיסודיון 1",x:"היסוס מול קריאון."},
+ {q:"מוזר שעוד נשארתי בחיים.",who:"השומר",c:"אפיסודיון 1",x:"פחד מהשלטון."},
+ {q:"רבים הנפלאות, ואין נפלא מן האדם.",who:"המקהלה",c:"סטסימון 1",x:"הלל לאדם ולגבולותיו."},
+ {q:"הצו שלך לא חזק מחוקי האלים הלא כתובים.",who:"אנטיגונה",c:"אפיסודיון 2",x:"חוק אלוהי מול חוק אנושי."},
+ {q:"נולדתי לאהוב, לא לשנוא.",who:"אנטיגונה",c:"אפיסודיון 2",x:"הגדרה עצמית של עקרונותיה."},
+ {q:"אין אישה שתשלוט בי כל עוד אני חי.",who:"קריאון",c:"אפיסודיון 2",x:"עקשנות ושוביניזם."},
+ {q:"יש עוד שדות לחרוש.",who:"קריאון",c:"אפיסודיון 2",x:"קרירות כלפי ארוסת בנו."}
+];
+const QCH={"פרולוג":1,"פרודוס":2,"אפיסודיון 1":3,"סטסימון 1":4,"אפיסודיון 2":5};
+const WHO = ["אנטיגונה","איסמנה","קריאון","השומר","המקהלה"];
+
+const SORT = [
+ ["חוק שבן אדם קבע אינו יכול לבטל חוקים לא כתובים של האלים.","א"],
+ ["מי שמעדיף ידיד על פני המולדת אינו שווה דבר.","ק"],
+ ["אויב אינו הופך לידיד, גם לא אחרי מותו.","ק"],
+ ["נולדתי כדי לאהוב ביחד, לא לשנוא ביחד.","א"],
+ ["מוות לפני זמנו הוא רווח בעיניי.","א"],
+ ["אישה לא תשלוט בי כל עוד אני חי.","ק"],
+ ["אני לא מתביישת לכבד את אחי.","א"],
+ ["העיר היא ספינה, ורק כשהיא שלמה אפשר לשמור על ידידות.","ק"],
+ ["הרוחות העקשניות הן שנשברות ראשונות.","ק"],
+ ["חובתי כלפי המתים ארוכה מחובתי כלפי החיים.","א"]
+];
+
+const THEMES = [
+ {t:"חוק אלוהי מול חוק אנושי", p:"הציר המרכזי. אנטיגונה: 'חוקים לא כתובים' נצחיים. קריאון: החוק הוא מה שהמדינה קובעת. המקהלה בסטסימון הראשון מציעה שילוב ביניהם. שאלה לבגרות: האם אפשר לשלב?"},
+ {t:"המדינה מול המשפחה", p:"קריאון: המולדת מעל ידידים וקרובים. אנטיגונה: המשפחה והמתים מעל צווי השלטון. שניהם מדברים על נאמנות אך מתכוונים לדברים שונים."},
+ {t:"אומץ, פחד ויהירות", p:"אנטיגונה אמיצה; איסמנה והשומר פוחדים; קריאון הפגין יהירות ('אישה לא תשלוט בי'). זאוס, אומר הפרודוס, שונא יהירות. רמז לגורל קריאון."},
+ {t:"נשים וגברים", p:"איסמנה: 'נולדנו נשים'. קריאון: 'אישה לא תשלוט בי'. אנטיגונה שוברת את התפיסה ופועלת בעצמה. מנסים להבין איך החברה ביוון ראתה אישה ואיך המחזה מעמת זאת."},
+ {t:"אירוניה טרגית", p:"הקהל או הקורא יודע יותר מהדמויות: חגיגת המקהלה בפרודוס; השיר על האדם שמתאים לשני הצדדים; קריאון מכריז על אושר לפני שהכול ייהרס."}
+];
+const GLOSS = [
+ ["טרגדיה","מחזה על גיבור שנופל בגלל פגם או טעות, ומעורר חמלה ופחד."],
+ ["פרולוג","הפתיחה שלפני כניסת המקהלה: הצגת הרקע."],
+ ["פרודוס","שיר הכניסה של המקהלה."],
+ ["אפיסודיון","קטע דיאלוג בין הדמויות, בין שירי המקהלה."],
+ ["סטסימון","שיר המקהלה אחרי אפיסודיון."],
+ ["היבריס","יהירות, התנשאות כלפי האלים."],
+ ["אירוניה טרגית","הקהל יודע דבר שהדמות אינה יודעת."],
+ ["קונפליקט טרגי","התנגשות בין שתי עמדות שלכל אחת יש צדק."]
+];
+
+/* ===================== STATE ===================== */
+const KEY="antigone-study-v1";
+let S = JSON.parse(localStorage.getItem(KEY)||'{"done":{},"best":{},"q":0,"sort":0}');
+const save=()=>localStorage.setItem(KEY,JSON.stringify(S));
+const $=s=>document.querySelector(s);
+const app=$("#app");
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+let view={name:"home"};
+
+const TABS=[["home","🏛️","בית"],["chapters","📖","פרקים"],["chars","🎭","דמויות"],["quotes","💬","ציטוטים"],["themes","⚖️","נושאים"],["exam","📝","מבחן"]];
+function nav(name,arg){view={name,arg};render();scrollTo(0,0)}
+function renderTabs(){
+  $("#tabs").innerHTML=TABS.map(([k,i,l])=>`<button data-k="${k}" class="${(view.name===k||(k==='chapters'&&view.name==='chapter'))?'on':''}"><span>${i}</span>${l}</button>`).join("");
+  $("#tabs").querySelectorAll("button").forEach(b=>b.onclick=()=>nav(b.dataset.k));
+}
+
+function render(){
+  renderTabs();
+  $("#back").hidden = view.name!=="chapter";
+  $("#back").onclick=()=>nav("chapters");
+  const v={home,chapters,chapter,chars,quotes,themes,exam}[view.name];
+  v();
+}
+
+/* ===================== VIEWS ===================== */
+function home(){
+  $("#title").textContent="אנטיגונה · סופוקלס";
+  const d=Object.keys(S.done).length, pct=Math.round(d/CH.length*100);
+  app.innerHTML=`
+  <div class="card hero">
+    <h1>אנטיגונה</h1>
+    <p>סופוקלס · פרולוג עד אפיסודיון שני (פרקים 1–5). סיכום אינטראקטיבי, דמויות, ציטוטים, נושאים ותרגול לבגרות.</p>
+    <div class="bar"><i style="width:${pct}%"></i></div>
+    <p class="small" style="color:#fff;margin:6px 0 0">${d} מתוך ${CH.length} פרקים הושלמו</p>
+  </div>
+  <button class="btn" id="go">${d?"המשך ללמוד":"בואו נתחיל"}</button>
+  <div class="card" style="margin-top:16px">
+    <h3>איך לומדים?</h3>
+    <p>1. עברו על פרק: סיפור בצעדים קטנים עם שאלות לחשוב עליהן.<br>2. תרגלו בחידון קצר ושאלה פתוחה.<br>3. חזקו דמויות, ציטוטים ונושאים.<br>4. בסוף – מבחן מסכם.</p>
+  </div>
+  <div class="card"><h3>מילון מושגים</h3>${GLOSS.map(g=>`<details><summary>${g[0]}</summary>${g[1]}</details>`).join("")}</div>
+  <div class="note">הציטוטים והתרגומים כאן בניסוח חופשי שמתאים להבנה. בבחינה ובעבודות צטטו בדיוק מהמהדורה שבה אתם לומדים. כדאי לבדוק גם את חלוקת הפרקים לפי הספר שלכם.</div>
+  <button class="btn alt" id="reset">איפוס התקדמות</button>`;
+  $("#go").onclick=()=>{const n=CH.find(c=>!S.done[c.id])||CH[0];nav("chapter",n.id)};
+  $("#reset").onclick=()=>{if(confirm("לאפס את ההתקדמות?")){S={done:{},best:{},q:0,sort:0};save();render()}};
+}
+
+function chapters(){
+  $("#title").textContent="פרקים";
+  app.innerHTML=CH.map(c=>`<button class="chap ${S.done[c.id]?'done':''}" data-id="${c.id}">
+    <span class="n">${S.done[c.id]?'✓':c.id}</span><span><b>${c.name}</b><small>${c.sub}${S.best[c.id]!=null?` · שיא ${S.best[c.id]}/${c.quiz.length}`:''}</small></span></button>`).join("");
+  app.querySelectorAll(".chap").forEach(b=>b.onclick=()=>nav("chapter",+b.dataset.id));
+}
+
+function chapter(){
+  const c=CH.find(x=>x.id===view.arg);
+  $("#title").textContent=`פרק ${c.id} · ${c.name}`;
+  const tab=view.tab||"story";
+  app.innerHTML=`<div class="seg"><button data-t="story" class="${tab==='story'?'on':''}">סיפור</button><button data-t="key" class="${tab==='key'?'on':''}">חשוב</button><button data-t="prac" class="${tab==='prac'?'on':''}">תרגול</button></div><div id="body"></div>`;
+  app.querySelectorAll(".seg button").forEach(b=>b.onclick=()=>{view.tab=b.dataset.t;chapter()});
+  const body=$("#body");
+  if(tab==="story") story(c,body);
+  else if(tab==="key") body.innerHTML=`<div class="card"><h3>נקודות מפתח לבגרות</h3>${c.key.map(k=>`<p>• ${k}</p>`).join("")}</div>`+
+    `<div class="card"><h3>ציטוטים מהפרק</h3>${QUOTES.filter(q=>QCH[q.c]===c.id).map(q=>`<div class="q">${q.q}<div class="small">${q.who} · ${q.x}</div></div>`).join("")||'<p class="small">אין ציטוטים לפרק זה.</p>'}</div>`;
+  else practice(c,body);
+}
+
+function story(c,body){
+  let shown=view.shown?.[c.id]||1;
+  const draw=()=>{
+    body.innerHTML=c.steps.slice(0,shown).map((s,i)=>`<div class="card step"><span class="pill">${i+1}/${c.steps.length}</span><h3>${s.t}</h3><p>${s.p}</p>${s.think?`<details><summary>🤔 עצרו וחשבו</summary><p><b>${s.think.q}</b></p><details style="background:#fff"><summary>הצג תשובה לדוגמה</summary>${s.think.a}</details></details>`:""}</div>`).join("")+
+    (shown<c.steps.length?`<button class="btn" id="next">המשך ›</button>`:`<button class="btn" id="to">עברתי על הכול – לתרגול</button>`);
+    (view.shown=view.shown||{})[c.id]=shown;
+    const n=$("#next"); if(n) n.onclick=()=>{shown++;draw();scrollTo({top:document.body.scrollHeight,behavior:"smooth"})};
+    const t=$("#to"); if(t) t.onclick=()=>{view.tab="prac";chapter()};
+  };
+  draw();
+}
+
+function practice(c,body){
+  quiz(body,shuffle(c.quiz),(sc,tot)=>{
+    S.best[c.id]=Math.max(S.best[c.id]||0,sc);
+    if(sc>=Math.ceil(tot*0.75)) S.done[c.id]=true;
+    save();
+    body.insertAdjacentHTML("beforeend",`<div class="card"><h3>שאלה פתוחה (בסגנון בגרות)</h3><p>${c.open.q}</p><textarea placeholder="כתבו כאן את התשובה שלכם..."></textarea><details><summary>הצג תשובה לדוגמה</summary>${c.open.a}</details></div>`);
+  });
+}
+
+/* generic quiz */
+function quiz(box,qs,done){
+  let i=0,sc=0;
+  const step=()=>{
+    if(i>=qs.length){
+      box.innerHTML=`<div class="card"><div class="score">${sc}/${qs.length}</div><p style="text-align:center">${sc===qs.length?"מושלם! 🏆":sc>=qs.length*.75?"כל הכבוד!":"עוד קצת תרגול ותגיעו לשם."}</p><button class="btn" id="again">נסו שוב</button></div>`;
+      $("#again").onclick=()=>{i=0;sc=0;qs=shuffle(qs);step()};
+      done&&done(sc,qs.length); return;
+    }
+    const q=qs[i], order=shuffle(q.o.map((t,k)=>[t,k]));
+    box.innerHTML=`<div class="pb"><i style="width:${i/qs.length*100}%"></i></div><div class="card"><span class="pill">שאלה ${i+1}/${qs.length}</span><h3>${q.q}</h3>${order.map(([t,k])=>`<button class="opt" data-k="${k}">${t}</button>`).join("")}<div id="fb"></div></div>`;
+    let locked=false;
+    box.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
+      if(locked)return; locked=true;
+      const k=+b.dataset.k, ok=k===q.a; if(ok)sc++;
+      box.querySelectorAll(".opt").forEach(x=>{if(+x.dataset.k===q.a)x.classList.add("ok")});
+      if(!ok)b.classList.add("bad");
+      $("#fb").innerHTML=`<div class="why"><b>${ok?"נכון!":"לא בדיוק."}</b> ${q.w}</div><button class="btn" id="nx">${i+1<qs.length?"השאלה הבאה":"לסיום"}</button>`;
+      $("#nx").onclick=()=>{i++;step()};
+    });
+  };
+  step();
+}
+
+function chars(){
+  $("#title").textContent="דמויות";
+  app.innerHTML=`<p class="small">הקישו על כרטיס כדי להפוך אותו.</p>`+CHARS.map(c=>`<div class="flip"><div class="in" style="min-height:${240+c.t.length*4}px"><div class="face f"><div class="av">${c.i}</div><h2 style="color:#fff">${c.n}</h2><div>${c.r}</div></div><div class="face b"><b>תכונות:</b><ul>${c.t.map(x=>`<li>${x}</li>`).join("")}</ul><b>הוכחות:</b> ${c.e}<br><b>התפתחות:</b> ${c.a}</div></div></div>`).join("");
+  app.querySelectorAll(".flip").forEach(f=>f.onclick=()=>f.classList.toggle("on"));
+}
+
+function quotes(){
+  $("#title").textContent="מי אמר?";
+  const box=app; const list=shuffle(QUOTES); let i=0,sc=0;
+  const step=()=>{
+    if(i>=list.length){
+      S.q=Math.max(S.q||0,sc);save();
+      box.innerHTML=`<div class="card"><div class="score">${sc}/${list.length}</div><p style="text-align:center">שיא: ${S.q}</p><button class="btn" id="a">שוב</button></div>`;
+      $("#a").onclick=()=>{quotes()}; return;
+    }
+    const q=list[i];
+    box.innerHTML=`<div class="pb"><i style="width:${i/list.length*100}%"></i></div><div class="card"><span class="pill">${i+1}/${list.length}</span><div class="q">${q.q}</div><p class="small">מי אמר?</p>${WHO.map(w=>`<button class="opt" data-w="${w}">${w}</button>`).join("")}<div id="fb"></div></div>`;
+    let lock=false;
+    box.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
+      if(lock)return;lock=true;const ok=b.dataset.w===q.who;if(ok)sc++;
+      box.querySelectorAll(".opt").forEach(x=>{if(x.dataset.w===q.who)x.classList.add("ok")});if(!ok)b.classList.add("bad");
+      $("#fb").innerHTML=`<div class="why"><b>${q.who}</b>, ${q.c}. ${q.x}</div><button class="btn" id="nx">${i+1<list.length?"הבא":"לסיום"}</button>`;
+      $("#nx").onclick=()=>{i++;step()};
+    });
+  };
+  step();
+}
+
+function themes(){
+  $("#title").textContent="נושאים";
+  app.innerHTML=`<div class="seg"><button class="on" id="t1">נושאים</button><button id="t2">של מי הטענה?</button></div><div id="tb"></div>`;
+  const tb=$("#tb");
+  const A=()=>{$("#t1").classList.add("on");$("#t2").classList.remove("on");
+    tb.innerHTML=THEMES.map(t=>`<div class="card"><details><summary>${t.t}</summary><p style="margin-top:8px">${t.p}</p></details></div>`).join("")};
+  const B=()=>{$("#t2").classList.add("on");$("#t1").classList.remove("on");
+    const list=shuffle(SORT);let i=0,sc=0;
+    const step=()=>{
+      if(i>=list.length){tb.innerHTML=`<div class="card"><div class="score">${sc}/${list.length}</div><button class="btn" id="a">שוב</button></div>`;$("#a").onclick=B;return}
+      tb.innerHTML=`<div class="pb"><i style="width:${i/list.length*100}%"></i></div><div class="card"><div class="q">${list[i][0]}</div><div class="row2"><button class="opt" data-a="א">אנטיגונה</button><button class="opt" data-a="ק">קריאון</button></div><div id="fb"></div></div>`;
+      let lock=false;
+      tb.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
+        if(lock)return;lock=true;const ok=b.dataset.a===list[i][1];if(ok)sc++;
+        tb.querySelectorAll(".opt").forEach(x=>{if(x.dataset.a===list[i][1])x.classList.add("ok")});if(!ok)b.classList.add("bad");
+        $("#fb").innerHTML=`<button class="btn" id="nx">${i+1<list.length?"הבא":"לסיום"}</button>`;
+        $("#nx").onclick=()=>{i++;step()};
+      });
+    };step();};
+  $("#t1").onclick=A;$("#t2").onclick=B;A();
+}
+
+function exam(){
+  $("#title").textContent="מבחן מסכם";
+  const pool=CH.flatMap(c=>c.quiz);
+  app.innerHTML=`<div class="card"><h3>מבחן של 10 שאלות מכל הפרקים</h3><p>שאלות אקראיות מכל חמשת הפרקים.</p><button class="btn" id="st">התחל</button></div><div id="eb"></div>`;
+  $("#st").onclick=()=>{ $("#st").parentElement.hidden=true; quiz($("#eb"),shuffle(pool).slice(0,10)); };
+}
+
+render();
+</script>
+</body>
+</html>
